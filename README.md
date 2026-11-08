@@ -1,45 +1,39 @@
-📦 ResMarket – Residence Marketplace System
+# ResMarket
 
-A C# WinForms application designed to simulate a digital marketplace for university residence students.
-This project was developed as part of the Applications Development curriculum at Walter Sisulu University.
+A marketplace app for university residence students, built in C# WinForms with
+SQL Server. It started as Applications Development coursework at Walter Sisulu
+University and grew past the brief: accounts, password recovery, messaging
+between students, and photos on listings.
 
+![login screen](login-ui.png)
 
----
+## What it does
 
-🚀 Overview
+- Sign up, log in, change password, recover a forgotten one
+- Post items for sale with a photo, edit and delete listings
+- Browse what other students are selling and open a listing's details
+- Message a seller, with a messages screen per account
+- Profile page with your own details and listings
 
-ResMarket provides a simple platform where residence students can post, browse, and manage items for sale within their campus community.
-It demonstrates core concepts of C# programming, event-driven UI design, and basic system architecture.
+![dashboard](dashboard%20ui.png)
 
+## Stack
 
----
+C# / .NET Framework WinForms, SQL Server via `SqlConnection` with parameterised
+queries, Visual Studio. Listing images are stored as file paths on disk.
 
-🛠️ Features
+## Running it
 
-📝 Add new items for sale
+Open `resMarket/resMarket.sln` in Visual Studio and run. The forms currently
+point at `Server=LILLY\SQLEXPRESS;Database=resMarketDB` — change the connection
+string in the forms to your own SQL Server instance before running. The database
+holds users, listings and messages.
 
-✏️ Edit or update existing listings
+## Honest limitations
 
-❌ Delete items
-
-👀 View all available items in a clean interface
-
-💾 Save and load data (file or memory-based depending on implementation)
-
-🎨 Simple and user-friendly WinForms UI
-
-
-
----
-
-🧰 Technologies Used
-
-C#
-
-.NET Framework / WinForms
-
-Object-Oriented Programming (OOP)
-
-File handling 
-
-Visual Studio
+This was built and tested on one machine against local SQL Server. The
+connection string is hard-coded in the forms (a coursework shortcut I would
+move to config now), passwords are compared as stored rather than hashed, and
+there are no automated tests. Those three are the first things I'd fix in a
+next version; the queries are parameterised at least, so input never lands in
+SQL text.
